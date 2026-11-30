@@ -9,7 +9,8 @@ services:
     image: ghcr.io/grablo/litmus-nvr:${LITMUS_VERSION:-latest}
     container_name: litmus
     # Host networking for real-time connectivity (recommended on a real Linux host).
-    # (Docker Desktop on Windows/macOS has limited host networking → bridge + outbound)
+    # Docker Desktop (macOS/Windows): port 8128 is not reachable with host networking until you turn it on
+    # (Settings › Resources › Network, Docker Desktop 4.34+) — or publish the port instead. See README › Docker Desktop.
     network_mode: host
     # Home Assistant finds Litmus by itself (zeroconf). The container runs its own avahi-daemon by default. If this host already
     # runs avahi-daemon, use it instead — uncomment the two volume lines below (or set LITMUS_AVAHI=0 to turn advertising off and

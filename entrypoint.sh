@@ -27,6 +27,10 @@ fi
 #    could no longer read. Keep the first host name in the data volume and put it back into
 #    /etc/hostname on every start, as with machine-id above. Only the file changes; the kernel
 #    host name is left alone. With network_mode: host the saved name is the host's own name.
+#    Newer controllers (QA D-365 key file) save the key itself in the litmus-secure volume on its first start and no
+#    longer reads the host name after that (Util_Crypto.cpp, kInstallKeyFile). This step is kept
+#    so that first start still finds the old key: an install made by an older image may be
+#    recreated straight onto the new one, and its key can only be derived from the old name.
 if [ -s "${DATA_DIR}/hostname" ]; then
     SAVED_HOSTNAME="$(head -n 1 "${DATA_DIR}/hostname")"
     if [ -n "${SAVED_HOSTNAME}" ] && [ "$(head -n 1 /etc/hostname 2>/dev/null)" != "${SAVED_HOSTNAME}" ]; then

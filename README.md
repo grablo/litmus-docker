@@ -10,7 +10,9 @@ cd litmus-docker
 docker compose up -d
 ```
 
-Open `http://<this-host>:8128/` for the local screen. On first start the setup code is printed in `docker logs litmus`. You can also add the device at [app.litmusnvr.com](https://app.litmusnvr.com) to use it from anywhere.
+Open `http://<this-host>:8128/` for the local screen. The setup code is printed in `docker logs litmus`, or run `docker exec litmus cat /etc/litmus/local/setup_code.txt`. You can also add the device at [app.litmusnvr.com](https://app.litmusnvr.com) to use it from anywhere.
+
+On Docker Desktop (macOS, Windows), see [Docker Desktop](#docker-desktop) first.
 
 Pin a version:
 
@@ -26,6 +28,24 @@ docker compose pull && docker compose up -d
 ```
 
 On Home Assistant OS or Supervised, use the [add-on](https://github.com/grablo/litmus-hass-addons) instead.
+
+## Docker Desktop
+
+Docker Desktop runs containers in a VM. With `network_mode: host`, port 8128 is not reachable from your Mac or PC until host networking is turned on. Use one of these:
+
+- **Host networking**: Docker Desktop 4.34 or later. Sign in, turn on Settings › Resources › Network › Enable host networking, then apply and restart. The compose file works as is.
+- **Published port**: create `docker-compose.override.yml` next to `docker-compose.yml`, run `docker compose up -d`, and open `http://localhost:8128/`.
+
+  ```yaml
+  services:
+    litmus:
+      network_mode: bridge
+      hostname: litmus
+      ports:
+        - "8128:8128"
+  ```
+
+  With a published port, Litmus cannot search the network for cameras (add them by address) and Home Assistant cannot find Litmus by itself (add it by address).
 
 ## Persistent data
 
