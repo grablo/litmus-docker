@@ -90,6 +90,8 @@ jobs:
   merge:
     runs-on: ubuntu-latest
     needs: build
+    env:
+      DOCKERHUB_TOKEN: ${{ secrets.DOCKERHUB_TOKEN }}
     steps:
       - name: Resolve version
         id: ver
@@ -128,3 +130,21 @@ jobs:
 
       - name: Inspect
         run: docker buildx imagetools inspect ${{ steps.ver.outputs.image }}:${{ steps.ver.outputs.v }}
+
+      # Docker Hub mirror (docker.io/litmusnvr/litmus-nvr). NAS registries (Synology Container Manager, QNAP, Portainer)
+      # search Docker Hub by default, so the same image is copied there. Skipped when the token secret is not set.
+      - name: Login to Docker Hub
+        if: ${{ env.DOCKERHUB_TOKEN != '' }}
+        uses: docker/login-action@v4
+        with:
+          username: litmusnvr
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+
+      - name: Copy to Docker Hub
+        if: ${{ env.DOCKERHUB_TOKEN != '' }}
+        run: |
+          docker buildx imagetools create \
+            -t docker.io/litmusnvr/litmus-nvr:${{ steps.ver.outputs.v }} \
+            -t docker.io/litmusnvr/litmus-nvr:latest \
+            ${{ steps.ver.outputs.image }}:${{ steps.ver.outputs.v }}
+          docker buildx imagetools inspect docker.io/litmusnvr/litmus-nvr:${{ steps.ver.outputs.v }}

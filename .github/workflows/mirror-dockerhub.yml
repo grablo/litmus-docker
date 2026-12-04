@@ -1,0 +1,37 @@
+name: mirror-dockerhub
+
+# Copy an already published GHCR image to Docker Hub without rebuilding it.
+#   ghcr.io/grablo/litmus-nvr:<version> → docker.io/litmusnvr/litmus-nvr:<version> (+ :latest when asked)
+# build-image.yml does the same copy for new releases; this is for versions published before that.
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Litmus version already on GHCR (e.g. 2.9.1)'
+        required: true
+      latest:
+        description: 'Also tag :latest on Docker Hub'
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: docker/setup-buildx-action@v4
+
+      - name: Login to Docker Hub
+        uses: docker/login-action@v4
+        with:
+          username: litmusnvr
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+
+      - name: Copy
+        run: |
+          tags="-t docker.io/litmusnvr/litmus-nvr:${{ inputs.version }}"
+          if [ "${{ inputs.latest }}" = "true" ]; then tags="$tags -t docker.io/litmusnvr/litmus-nvr:latest"; fi
+          docker buildx imagetools create $tags ghcr.io/grablo/litmus-nvr:${{ inputs.version }}
+          docker buildx imagetools inspect docker.io/litmusnvr/litmus-nvr:${{ inputs.version }}

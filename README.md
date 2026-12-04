@@ -74,7 +74,7 @@ Device passthrough needs a real Linux host. Docker Desktop on Windows and macOS 
 
 ## Image
 
-Images are published to `ghcr.io/grablo/litmus-nvr` for `linux/amd64` and `linux/arm64`. Each image is built from the official release `.deb`. To build it yourself:
+Images are published to `ghcr.io/grablo/litmus-nvr` for `linux/amd64` and `linux/arm64`. The same images are on Docker Hub as `litmusnvr/litmus-nvr`. Each image is built from the official release `.deb`. To build it yourself:
 
 ```bash
 docker build --build-arg LITMUS_VERSION=2.4.0 -t ghcr.io/grablo/litmus-nvr:2.4.0 .
