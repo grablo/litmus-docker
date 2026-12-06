@@ -69,6 +69,9 @@ The container uses `network_mode: host` and needs outbound internet for remote a
 | USB camera | `devices: /dev/video0`, `/dev/media0` and `volumes: /run/udev:/run/udev:ro` |
 | USB serial | `devices: /dev/ttyUSB0` |
 | Zigbee dongle | `devices: /dev/ttyACM0` |
+| GPU for AI (Intel integrated GPU, AMD) | `devices: /dev/dri` (Litmus 2.9.3 and later). The drivers are in the image. |
+
+**GPU for AI.** Run `ls /dev/dri` on the host. If it lists `renderD128`, uncomment the `/dev/dri` line in `docker-compose.yml` and run `docker compose up -d`. Then open Settings › Performance › AI processor in Litmus and choose **Auto-select**. If the host has no `/dev/dri`, leave the line commented out: Docker does not start the container when a listed device is missing. Litmus uses the CPU without it.
 
 Device passthrough needs a real Linux host. Docker Desktop on Windows and macOS runs in a VM and cannot pass USB devices through.
 

@@ -35,6 +35,7 @@ services:
     # ── Hardware passthrough (real Linux host only — one line per device) ──
     #   Network/cloud/AI-cloud features need none of this. Add only what you use.
     # devices:
+    #   - /dev/dri         # GPU for AI (Intel integrated GPU · AMD / Intel Vulkan) — Litmus 2.9.3+, drivers are in the image
     #   - /dev/video0      # USB camera (AI video) — also add /dev/media0 + the udev mount below
     #   - /dev/media0      # USB camera (V4L2 enumeration)
     #   - /dev/ttyUSB0     # USB serial (Modbus RTU)
