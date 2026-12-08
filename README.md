@@ -107,4 +107,4 @@ The image's health check calls the local server at `http://127.0.0.1:8128/api/v1
 
 ## License
 
-This repository contains only packaging. Litmus NVR itself is proprietary software of Grablo Inc.
+This repository contains only packaging. Litmus NVR itself is proprietary software of Grablo Inc. By using it you agree to the [Terms of Service](https://litmusnvr.com/terms). It is free for your own home or business; installers and security companies serving customers need a partner agreement.
