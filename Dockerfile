@@ -119,14 +119,12 @@ RUN set -eux; \
     cp -a /tmp/litmus-root/usr/share/litmus /usr/share/; \
     # License and copyright. Outside every volume, so they always follow the image.
     cp -a /tmp/litmus-root/usr/share/doc/litmus /usr/share/doc/ 2>/dev/null || true; \
-    # Image-owned copy of what must follow the image, not the volume: compose mounts a volume on /usr/share/litmus
-    # (models, face DB), which hides the image's local screen (www/spot), default sounds (sounds), message catalogs
-    # (locales/<code>.json) and edition marker (product.json) after the first run. entrypoint.sh copies these back on every start.
+    # A copy of the image's /usr/share/litmus that no mount can hide. entrypoint.sh takes from it:
+    #   · the program files that ship inside the folders it links to /var/litmus/share (vision/mbv2_035_feat.onnx, media/sample.*)
+    #   · everything else, when /usr/share/litmus itself is mounted (Litmus 2.11 compose file or a host folder) and hides the image's
+    #     local screen, sounds, catalogs and fonts.
     mkdir -p /opt/litmus-image; \
-    cp -a /tmp/litmus-root/usr/share/litmus/www /opt/litmus-image/www 2>/dev/null || true; \
-    cp -a /tmp/litmus-root/usr/share/litmus/sounds /opt/litmus-image/sounds 2>/dev/null || true; \
-    cp -a /tmp/litmus-root/usr/share/litmus/locales /opt/litmus-image/locales 2>/dev/null || true; \
-    cp -a /tmp/litmus-root/usr/share/litmus/product.json /opt/litmus-image/product.json 2>/dev/null || true; \
+    cp -a /tmp/litmus-root/usr/share/litmus /opt/litmus-image/share; \
     rm -rf /tmp/litmus.deb /tmp/litmus-root; \
     ldconfig /usr/lib/litmus
 

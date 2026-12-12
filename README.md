@@ -53,11 +53,15 @@ Docker Desktop runs containers in a VM. With `network_mode: host`, port 8128 is 
 |---|---|---|
 | `litmus-id` | `/data` | Device identity. Keep it so this stays the same device |
 | `litmus-config` | `/etc/litmus` | Settings, including encrypted values |
-| `litmus-data` | `/var/litmus` | Recordings, history, downloaded files |
+| `litmus-data` | `/var/litmus` | Recordings, history, AI models, registered faces and plates |
 | `litmus-log` | `/var/log/litmus` | Logs |
-| `litmus-models` | `/usr/share/litmus` | AI and speech models, face data |
 | `litmus-secure` | `/var/lib/.syscache-litmus` | Keys for the encrypted settings |
 | `litmus-zigbee` | `/usr/lib/litmus/zigbee` | Zigbee runtime and paired devices |
+| `litmus-models` | `/var/lib/litmus-legacy-share` | Empty on a new install. See below |
+
+Keep every volume when you update. Do not mount anything on `/usr/share/litmus`: it holds the program.
+
+**Updating from Litmus 2.11 or earlier.** Earlier versions kept AI models and registered faces in `litmus-models` on `/usr/share/litmus`. On the first start of a newer image they are moved into `litmus-data`, whether you keep your old `docker-compose.yml` or take the new one. The move copies about 1.5 GB, so that start takes longer. Leave enough free space for the copy; without it the data stays where it is and Litmus keeps using it. After that start, `litmus-models` holds only program files and can be removed from the compose file, unless `docker logs litmus` shows `left in place`.
 
 ## Hardware
 

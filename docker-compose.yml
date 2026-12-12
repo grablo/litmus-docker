@@ -20,10 +20,12 @@ services:
     volumes:
       - litmus-id:/data              # device identity — keep this to stay paired
       - litmus-config:/etc/litmus    # saved settings (incl. encrypted secure values)
-      - litmus-data:/var/litmus      # downloaded user files / datalog
+      - litmus-data:/var/litmus      # recordings, history, AI models, registered faces and plates
       - litmus-log:/var/log/litmus   # logs
-      - litmus-models:/usr/share/litmus        # AI / speech / LPR models + face-recognition DB
       - litmus-secure:/var/lib/.syscache-litmus       # security key/salt for the encrypted secure values
+      # Litmus 2.11 and earlier kept AI models and registered faces in this volume on /usr/share/litmus. Mounted here, its
+      # contents are moved into litmus-data on the first start. On a new install it stays empty.
+      - litmus-models:/var/lib/litmus-legacy-share
       - litmus-zigbee:/usr/lib/litmus/zigbee   # zigbee runtime
       # Use the host's avahi-daemon for Home Assistant discovery (see above):
       # - /var/run/dbus:/var/run/dbus
